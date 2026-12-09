@@ -13,6 +13,8 @@
 
 **2026-12-05 追加**：原 TOP10 之外追加 2 款——@NFT_Chen 2026-12-04 帖《Qwen4-35B-A3B 刚开源，拒答率就被锤到 1%》介绍的同一基座两个无审查版（OpenUncensored 与 kitaniai），编号 11、12，不参与原 TOP10 排名；数据实查时点 2026-12-05，口径同本库（HF API 近 30 天）。两款的热度都在各自的 **GGUF 独立仓**里（BF16 仓下载量只有三四位数），总表下载量取 GGUF 仓口径，详情页两仓并列。
 
+**2026-12-09 追加**：再追加 1 款同基座版本——AtomicChat 版，编号 13，不参与原 TOP10 排名；数据实查时点 2026-12-09，口径同本库（HF API 近 30 天）。与 11、12 不同，这款是**单仓**（GGUF 与 bf16/fp8/nvfp4 原版权重同仓），下载量 528 万为同基座三家最高；其最小档 IQ2_XXS 23.1GB 是给自家 App 的闪存流式运行时用的，不改变本库的内存装载硬件结论。
+
 **先说清性质**：去审查 / abliterated 模型是社区对开源基座模型的再加工，移除了原厂的安全对齐，输出不受原厂约束。**使用者自担合规与内容责任**；好处是全程本地运行、数据不出机器。下载前请确认你所在地区的法规与模型许可证允许你的用途。
 
 ## 对比总表（下载量为 HF API 实查近 30 天，2026-11-14）
@@ -29,8 +31,9 @@
 | 8 | Gemma4-12B-QAT-Uncensored-Balanced（HauhauCS） | 多模态 | 12B | 734,910 | 571 | Gemma（非 Apache） | QAT，仅 Q4_K_M 一档（+mmproj+mtp） | 档位没得选，用 QAT 换同体积下的质量 | [详情](models/08-gemma4-12b-qat.md) |
 | 9 | Qwen3-VL-8B-Instruct-abliterated（mradermacher） | 视觉语言（VL） | 8B | 519,241 | 25 | Apache-2.0 | 14 个 GGUF | 专职看图说话，Likes 低但需求对口就值 | [详情](models/09-qwen3-vl-8b.md) |
 | 10 | DeepSeek-V4.1-Flash-1017-Uncensored（AtomicChat） | 语言 | 超大（总参未标明） | 189,334 | 650 | MIT | 12 个 GGUF，最低 IQ1_M 就要 4 分片 | 普通机器玩不了，看个热闹 | [详情](models/10-deepseek-v4.1-flash.md) |
-| 11（追加） | Qwen4-35B-A3B-Uncensored（OpenUncensored） | 多模态（MoE） | 35B-A3B | 527,668（GGUF 仓，实查 2026-12-05） | 66（GGUF 仓） | Apache-2.0 | GGUF 独立仓 3 档（Q4_K_M 36.0GB 起）+ mmproj + MTP | 传统 Abliteration，帖称拒答率压到 1–2%；档位最全、热度最高 | [详情](models/11-qwen4-35b-a3b-openuncensored.md) |
+| 11（追加） | Qwen4-35B-A3B-Uncensored（OpenUncensored） | 多模态（MoE） | 35B-A3B | 527,668（GGUF 仓，实查 2026-12-05） | 66（GGUF 仓） | Apache-2.0 | GGUF 独立仓 3 档（Q4_K_M 36.0GB 起）+ mmproj + MTP | 传统 Abliteration，帖称拒答率压到 1–2%；档位最全 | [详情](models/11-qwen4-35b-a3b-openuncensored.md) |
 | 12（追加） | Qwen4-35B-A3B-Uncensored（kitaniai） | 多模态（MoE） | 35B-A3B | 51,604（GGUF 仓，实查 2026-12-05） | 18（GGUF 仓） | Apache-2.0 | GGUF 独立仓仅 Q4_K_M 一档（36.1GB） | Heretic 2.1.0 手法，明示保多模态 + MTP 不崩；档位没得选 | [详情](models/12-qwen4-35b-a3b-kitaniai.md) |
+| 13（追加） | Qwen4-35B-A3B-Uncensored（AtomicChat） | 多模态（MoE） | 35B-A3B | 5,282,855（单仓，实查 2026-12-09） | 1,925 | Apache-2.0 | 单仓 8 档 AD 量化（IQ2_XXS 23.1GB 起）+ mmproj + LoRA，同仓带 bf16/fp8/nvfp4 原版 | 同基座热度第一（下载是第 11 名的 10 倍）；最小档是闪存流式专用、不是内存装载，16GB 仍无望 | [详情](models/13-qwen4-35b-a3b-atomicchat.md) |
 
 ## 按硬件选型指南
 
@@ -50,7 +53,7 @@
 
 ### 64GB 内存以上
 
-- 追加的第 11、12 名 Qwen4-35B-A3B 在这一档才进得了门：GGUF 最低档 Q4_K_M 就要 36GB（实查），32GB 档装不下、16GB 无望；帖称的「18GB 能跑」在两个仓里都查无此档。
+- 追加的第 11、12 名 Qwen4-35B-A3B 在这一档才进得了门：GGUF 最低档 Q4_K_M 就要 36GB（实查），32GB 档装不下、16GB 无望；帖称的「18GB 能跑」在两个仓里都查无此档。第 13 名（AtomicChat）同理：Q4_K_M 38.6GB 属这一档；其 IQ2_XXS 23.1GB 是闪存流式专用档，不按内存装载口径算。
 - 第 3 名 35B-A3B 的高档（Q5_K，估算约 25GB）、第 2 名 27B 的 Q6/Q8 档随便挑。
 - 第 1 名 Qwen3.8-Flash-Next 在这一档才有讨论意义：参数量未标明、低量化就已分片，先看原页文件总大小再决定。
 
@@ -87,11 +90,12 @@
 - [10 · DeepSeek-V4.1-Flash（AtomicChat）](models/10-deepseek-v4.1-flash.md) —— 普通机器玩不了
 - [11 · Qwen4-35B-A3B-Uncensored（OpenUncensored）](models/11-qwen4-35b-a3b-openuncensored.md) —— 追加：档位最全、GGUF 下载 52.8 万
 - [12 · Qwen4-35B-A3B-Uncensored（kitaniai）](models/12-qwen4-35b-a3b-kitaniai.md) —— 追加：Heretic 2.1.0 手法，GGUF 只有一档
+- [13 · Qwen4-35B-A3B-Uncensored（AtomicChat）](models/13-qwen4-35b-a3b-atomicchat.md) —— 追加：同基座热度第一（下载 528 万），最小档为 iPhone 闪存流式路线
 
 ## 备注
 
 - 本库第 2 名 huihui 的 Qwen3.8-27B 与 awesome-skills 里原单条收录的「Qwen3.8-27B-Uncensored」（JonathanColetti 版 GGUF）是**同一基座（Qwen3.8-27B 去审查）的不同量化仓**，不是同一个仓库；awesome-skills 那条单条现已并入本库，不要重复计数。
-- 数据时点：原 TOP10 为 2026-11-14，追加的第 11、12 名为 2026-12-05。下载量、Likes、文件数都会变，选型时以 HF 原页当前状态为准。
+- 数据时点：原 TOP10 为 2026-11-14，追加的第 11、12 名为 2026-12-05，第 13 名为 2026-12-09。下载量、Likes、文件数都会变，选型时以 HF 原页当前状态为准。
 - 「abliterated / heretic」指用消融等手段移除基座模型的拒答倾向，不等于模型能力变强；同名不同作者的再加工质量参差，认准上表链接里的作者仓。
 
 ## License
