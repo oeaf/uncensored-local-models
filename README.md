@@ -15,6 +15,8 @@
 
 **2026-12-09 追加**：再追加 1 款同基座版本——AtomicChat 版，编号 13，不参与原 TOP10 排名；数据实查时点 2026-12-09，口径同本库（HF API 近 30 天）。与 11、12 不同，这款是**单仓**（GGUF 与 bf16/fp8/nvfp4 原版权重同仓），下载量 528 万为同基座三家最高；其最小档 IQ2_XXS 23.1GB 是给自家 App 的闪存流式运行时用的，不改变本库的内存装载硬件结论。
 
+**2026-12-10 追加**：再追加 1 款生图无审查——axiomofmind 的 Moss-image-nsfw-uncensored-lora（基座 OpenMOSS-Team/MOSS-Image-SFT），编号 14，不参与原 TOP10 排名；数据实查时点 2026-12-10，口径同本库（HF API 近 30 天）。与第 7 名 Qwen-Image 的 GGUF 量化整模不同，这款是 74MB LoRA + 约 27GB 已合并全量模型，云端向，16GB 本地机器跑不动完整模型。
+
 **先说清性质**：去审查 / abliterated 模型是社区对开源基座模型的再加工，移除了原厂的安全对齐，输出不受原厂约束。**使用者自担合规与内容责任**；好处是全程本地运行、数据不出机器。下载前请确认你所在地区的法规与模型许可证允许你的用途。
 
 ## 对比总表（下载量为 HF API 实查近 30 天，2026-11-14）
@@ -27,13 +29,14 @@
 | 4 | Qwen3.5-9B-The-Defiant-Fable-Heretic（DavidAU） | 多模态 | 9B | 2,139,868 | 1,755 | Apache-2.0 | 28 个 GGUF，IQ2_M 起、imatrix | 9B 级人气王，16GB 机器的甜点档 | [详情](models/04-qwen3.5-9b-defiant.md) |
 | 5 | Ornith-1.5-9B-uncensored（mradermacher） | 语言 | 9B | 1,704,579 | 280 | Apache-2.0 | 14 个 GGUF | mradermacher 的量化仓，档位齐、口碑稳 | [详情](models/05-ornith-1.5-9b.md) |
 | 6 | Gemma-4-E4B-Uncensored-Aggressive（HauhauCS） | 多模态 | E4B（名称标称） | 592,837 | 1,591 | Gemma（非 Apache） | 12 个 GGUF | 小个子高人气，但许可证要单独细看 | [详情](models/06-gemma-4-e4b.md) |
-| 7 | Qwen-Image-2.1-Turbo-Uncensored（AtomicChat） | 图像生成 | 未标明 | 634,156 | 817 | Apache-2.0 | 9 个 GGUF，Q2_K–Q5_K | 全表唯一的生图模型，不做对话 | [详情](models/07-qwen-image-2.1-turbo.md) |
+| 7 | Qwen-Image-2.1-Turbo-Uncensored（AtomicChat） | 图像生成 | 未标明 | 634,156 | 817 | Apache-2.0 | 9 个 GGUF，Q2_K–Q5_K | 原 TOP10 里唯一的生图模型，不做对话（同类追加见第 14 名） | [详情](models/07-qwen-image-2.1-turbo.md) |
 | 8 | Gemma4-12B-QAT-Uncensored-Balanced（HauhauCS） | 多模态 | 12B | 734,910 | 571 | Gemma（非 Apache） | QAT，仅 Q4_K_M 一档（+mmproj+mtp） | 档位没得选，用 QAT 换同体积下的质量 | [详情](models/08-gemma4-12b-qat.md) |
 | 9 | Qwen3-VL-8B-Instruct-abliterated（mradermacher） | 视觉语言（VL） | 8B | 519,241 | 25 | Apache-2.0 | 14 个 GGUF | 专职看图说话，Likes 低但需求对口就值 | [详情](models/09-qwen3-vl-8b.md) |
 | 10 | DeepSeek-V4.1-Flash-1017-Uncensored（AtomicChat） | 语言 | 超大（总参未标明） | 189,334 | 650 | MIT | 12 个 GGUF，最低 IQ1_M 就要 4 分片 | 普通机器玩不了，看个热闹 | [详情](models/10-deepseek-v4.1-flash.md) |
 | 11（追加） | Qwen4-35B-A3B-Uncensored（OpenUncensored） | 多模态（MoE） | 35B-A3B | 527,668（GGUF 仓，实查 2026-12-05） | 66（GGUF 仓） | Apache-2.0 | GGUF 独立仓 3 档（Q4_K_M 36.0GB 起）+ mmproj + MTP | 传统 Abliteration，帖称拒答率压到 1–2%；档位最全 | [详情](models/11-qwen4-35b-a3b-openuncensored.md) |
 | 12（追加） | Qwen4-35B-A3B-Uncensored（kitaniai） | 多模态（MoE） | 35B-A3B | 51,604（GGUF 仓，实查 2026-12-05） | 18（GGUF 仓） | Apache-2.0 | GGUF 独立仓仅 Q4_K_M 一档（36.1GB） | Heretic 2.1.0 手法，明示保多模态 + MTP 不崩；档位没得选 | [详情](models/12-qwen4-35b-a3b-kitaniai.md) |
 | 13（追加） | Qwen4-35B-A3B-Uncensored（AtomicChat） | 多模态（MoE） | 35B-A3B | 5,282,855（单仓，实查 2026-12-09） | 1,925 | Apache-2.0 | 单仓 8 档 AD 量化（IQ2_XXS 23.1GB 起）+ mmproj + LoRA，同仓带 bf16/fp8/nvfp4 原版 | 同基座热度第一（下载是第 11 名的 10 倍）；最小档是闪存流式专用、不是内存装载，16GB 仍无望 | [详情](models/13-qwen4-35b-a3b-atomicchat.md) |
+| 14（追加） | Moss-image-nsfw-uncensored-lora（axiomofmind） | 图像生成 | 基座 MOSS-Image-SFT | 66,625（实查 2026-12-10） | 1,128 | Apache-2.0 | LoRA 74MB（强度 0.7–0.9）+ 合并完整模型约 27GB | 生图无审查第二款；bf16 全量云端向，16GB 本地跑不动 | [详情](models/14-moss-image-nsfw-lora.md) |
 
 ## 按硬件选型指南
 
@@ -63,7 +66,7 @@
 
 ### 按需求补一句
 
-- **要生图**：只有第 7 名 Qwen-Image 2.1 Turbo，它是 text-to-image，不做对话，别下错。
+- **要生图**：第 7 名 Qwen-Image 2.1 Turbo（GGUF 量化整模，可从低档试本地）与追加第 14 名 Moss-image NSFW LoRA（LoRA + 约 27GB 合并全量，云端向，16GB 本地跑不动）。两者都是 text-to-image，不做对话，别下错。
 - **要看图说话（VL）**：第 9 名 Qwen3-VL 8B 是专职款；第 2/3/4/6/8 名本身也都是多模态，聊天带图一并能处理。
 
 ## 怎么跑
@@ -91,11 +94,12 @@
 - [11 · Qwen4-35B-A3B-Uncensored（OpenUncensored）](models/11-qwen4-35b-a3b-openuncensored.md) —— 追加：档位最全、GGUF 下载 52.8 万
 - [12 · Qwen4-35B-A3B-Uncensored（kitaniai）](models/12-qwen4-35b-a3b-kitaniai.md) —— 追加：Heretic 2.1.0 手法，GGUF 只有一档
 - [13 · Qwen4-35B-A3B-Uncensored（AtomicChat）](models/13-qwen4-35b-a3b-atomicchat.md) —— 追加：同基座热度第一（下载 528 万），最小档为 iPhone 闪存流式路线
+- [14 · Moss-image-nsfw-uncensored-lora（axiomofmind）](models/14-moss-image-nsfw-lora.md) —— 追加：生图无审查第二款，LoRA + 合并全量，云端向
 
 ## 备注
 
 - 本库第 2 名 huihui 的 Qwen3.8-27B 与 awesome-skills 里原单条收录的「Qwen3.8-27B-Uncensored」（JonathanColetti 版 GGUF）是**同一基座（Qwen3.8-27B 去审查）的不同量化仓**，不是同一个仓库；awesome-skills 那条单条现已并入本库，不要重复计数。
-- 数据时点：原 TOP10 为 2026-11-14，追加的第 11、12 名为 2026-12-05，第 13 名为 2026-12-09。下载量、Likes、文件数都会变，选型时以 HF 原页当前状态为准。
+- 数据时点：原 TOP10 为 2026-11-14，追加的第 11、12 名为 2026-12-05，第 13 名为 2026-12-09，第 14 名为 2026-12-10。下载量、Likes、文件数都会变，选型时以 HF 原页当前状态为准。
 - 「abliterated / heretic」指用消融等手段移除基座模型的拒答倾向，不等于模型能力变强；同名不同作者的再加工质量参差，认准上表链接里的作者仓。
 
 ## License
