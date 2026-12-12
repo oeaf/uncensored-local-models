@@ -19,6 +19,8 @@
 
 **2026-12-10 同日再追加**：第 15 名 PornMaster Krea2（iamddtla，Civitai）——Krea 2 Turbo 的 NSFW 无审查全量微调，生图无审查第三款；数据实查时点 2026-12-10，来源 Civitai API，**下载量为累计口径**（58,233），与本库 HF 近 30 天口径不可直接横向比。量化档位最全（int4 7.87GB 起），但需配 Qwen3-VL-4B 文本编码器与 Qwen Image VAE，帖称 24GB 显存舒服。
 
+**2026-12-12 追加**：再追加 1 款视频生成无审查——ChrisColeTech 的 LTX-2.5-uncensored-v1.1-FP8（基座 Lightricks LTX Video 2.5），编号 16，不参与原 TOP10 排名；本库首款视频模型。来源帖称下载 32.9 万、第三方索引实查 11–13 万量级，口径对不上并列标注；许可证 unknown，满血 FP8 需 24GB 显存级独显，16GB 本地机器跑不动。
+
 **先说清性质**：去审查 / abliterated 模型是社区对开源基座模型的再加工，移除了原厂的安全对齐，输出不受原厂约束。**使用者自担合规与内容责任**；好处是全程本地运行、数据不出机器。下载前请确认你所在地区的法规与模型许可证允许你的用途。
 
 ## 对比总表（下载量为 HF API 实查近 30 天，2026-11-14）
@@ -40,6 +42,7 @@
 | 13（追加） | Qwen4-35B-A3B-Uncensored（AtomicChat） | 多模态（MoE） | 35B-A3B | 5,282,855（单仓，实查 2026-12-09） | 1,925 | Apache-2.0 | 单仓 8 档 AD 量化（IQ2_XXS 23.1GB 起）+ mmproj + LoRA，同仓带 bf16/fp8/nvfp4 原版 | 同基座热度第一（下载是第 11 名的 10 倍）；最小档是闪存流式专用、不是内存装载，16GB 仍无望 | [详情](models/13-qwen4-35b-a3b-atomicchat.md) |
 | 14（追加） | Moss-image-nsfw-uncensored-lora（axiomofmind） | 图像生成 | 基座 MOSS-Image-SFT | 66,625（实查 2026-12-10） | 1,128 | Apache-2.0 | LoRA 74MB（强度 0.7–0.9）+ 合并完整模型约 27GB | 生图无审查第二款；bf16 全量云端向，16GB 本地跑不动 | [详情](models/14-moss-image-nsfw-lora.md) |
 | 15（追加） | PornMaster Krea2（iamddtla） | 图像生成 | 基座 Krea 2 Turbo | 58,233（Civitai 累计，实查 2026-12-10） | 2,735（点赞） | Civitai 页为准 | 全量微调，int4 7.87GB / int8 12.84GB / bf16 25.66GB + Qwen3-VL-4B 编码器 + Qwen Image VAE | 生图无审查第三款，写实向；帖称 24GB 显存舒服，ComfyUI 0.27+ | [详情](models/15-pornmaster-krea2.md) |
+| 16（追加） | LTX-2.5-uncensored-v1.1-FP8（ChrisColeTech） | 视频生成 | 基座 LTX Video 2.5 | 帖称 32.9 万 / 第三方索引实查 11–13 万（2026-12-12） | — | unknown | FP8 transformer 约 21.5GB + int8 编码器约 13.2GB + 双 VAE；GGUF Q4–Q8 档 | 本库首款无审查视频模型，五组 LoRA 烘入、4–8 步出片；满血需 24GB 显存，ComfyUI 路线 | [详情](models/16-ltx-2.5-uncensored.md) |
 
 ## 按硬件选型指南
 
@@ -70,6 +73,7 @@
 ### 按需求补一句
 
 - **要生图**：三款——第 7 名 Qwen-Image 2.1 Turbo（GGUF 量化整模，可从低档试本地）、追加第 14 名 Moss-image NSFW LoRA（LoRA + 约 27GB 合并全量，云端向）、追加第 15 名 PornMaster Krea2（全量微调，量化档位最全，写实向，帖称 24GB 显存舒服）。三者都是 text-to-image，不做对话，别下错。
+- **要视频**：追加第 16 名 LTX-2.5 无审查版（文生/图生/音生视频，ComfyUI + 新版 GGUF loader；满血 FP8 需 24GB 显存级独显，GGUF 低档 12–16GB 显存降分辨率可试；许可证 unknown）。
 - **要看图说话（VL）**：第 9 名 Qwen3-VL 8B 是专职款；第 2/3/4/6/8 名本身也都是多模态，聊天带图一并能处理。
 
 ## 怎么跑
@@ -99,11 +103,12 @@
 - [13 · Qwen4-35B-A3B-Uncensored（AtomicChat）](models/13-qwen4-35b-a3b-atomicchat.md) —— 追加：同基座热度第一（下载 528 万），最小档为 iPhone 闪存流式路线
 - [14 · Moss-image-nsfw-uncensored-lora（axiomofmind）](models/14-moss-image-nsfw-lora.md) —— 追加：生图无审查第二款，LoRA + 合并全量，云端向
 - [15 · PornMaster Krea2（iamddtla）](models/15-pornmaster-krea2.md) —— 追加：生图无审查第三款，Krea 2 全量微调，写实向（Civitai）
+- [16 · LTX-2.5-uncensored-v1.1-FP8（ChrisColeTech）](models/16-ltx-2.5-uncensored.md) —— 追加：首款无审查视频模型，ComfyUI 路线，满血需 24GB 显存
 
 ## 备注
 
 - 本库第 2 名 huihui 的 Qwen3.8-27B 与 awesome-skills 里原单条收录的「Qwen3.8-27B-Uncensored」（JonathanColetti 版 GGUF）是**同一基座（Qwen3.8-27B 去审查）的不同量化仓**，不是同一个仓库；awesome-skills 那条单条现已并入本库，不要重复计数。
-- 数据时点：原 TOP10 为 2026-11-14，追加的第 11、12 名为 2026-12-05，第 13 名为 2026-12-09，第 14、15 名为 2026-12-10（第 15 名数据来源 Civitai API，下载量为累计口径）。下载量、Likes、文件数都会变，选型时以 HF 原页当前状态为准。
+- 数据时点：原 TOP10 为 2026-11-14，追加的第 11、12 名为 2026-12-05，第 13 名为 2026-12-09，第 14、15 名为 2026-12-10（第 15 名数据来源 Civitai API，下载量为累计口径），第 16 名为 2026-12-12（下载量帖称与第三方索引实查口径对不上）。下载量、Likes、文件数都会变，选型时以 HF 原页当前状态为准。
 - 「abliterated / heretic」指用消融等手段移除基座模型的拒答倾向，不等于模型能力变强；同名不同作者的再加工质量参差，认准上表链接里的作者仓。
 
 ## License
