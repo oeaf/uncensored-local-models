@@ -27,6 +27,8 @@
 
 **2026-12-21 追加**：再追加 1 款——AtomicChat 的 Muse-Glimmer-1.5-30B-Uncensored-GGUF（基座 Meta Muse Glimmer 1.5 30B 多模态），编号 23，不参与原 TOP10 排名；拒答方向消融烘入全部 13 个量化档（Q4_K_M 16.94GB 起步档），下载量 648,849（HF API 近 30 天，实查 2026-12-21，仓建于 2026-12-18）。
 
+**2026-12-25 追加**：再追加 1 款旗舰级大模型——OpenUncensored 的 GLM-5.4-Uncensored（基座 zai-org/GLM-5.4，754B MoE），编号 24，不参与原 TOP10 排名；下载量 283（HF API 近 30 天，实查 2026-12-25，仓建于 2026-12-23）。无 GGUF，MXFP8 全仓约 780GB、作者用 4× B300 服务，本地归「玩不了档」，实际可用路线是作者 API（与官方同价口径）。
+
 **先说清性质**：去审查 / abliterated 模型是社区对开源基座模型的再加工，移除了原厂的安全对齐，输出不受原厂约束。**使用者自担合规与内容责任**；好处是全程本地运行、数据不出机器。下载前请确认你所在地区的法规与模型许可证允许你的用途。
 
 ## 对比总表（下载量为 HF API 实查近 30 天，2026-11-14）
@@ -56,6 +58,7 @@
 | 21（追加） | Qwen3-Coder-Next Heretic（llmfan46） | 代码 | — | 702,995（实查 2026-12-14） | 29 | Apache-2.0 | Q4 约 49.8GB | 代码向，96GB 档才丝滑 | [详情](models/21-qwen3-coder-next-heretic.md) |
 | 22（追加） | gpt-oss-120b Abliterated（mradermacher） | 文本 | 120B | 157,081（实查 2026-12-14） | 14 | Apache-2.0 | IQ4_XS 约 66.2GB / Q4 约 87.9GB | 128GB+ Mac Studio 档 | [详情](models/22-gpt-oss-120b-abliterated.md) |
 | 23（追加） | Muse-Glimmer-1.5-30B-Uncensored（AtomicChat） | 多模态 | 30B | 648,849（实查 2026-12-21） | 525 | Apache-2.0 | 13 档 GGUF，Q4_K_M 16.94GB / IQ2_XXS 7.96GB + LoRA + mmproj 3.85GB | Muse 本地无审查版，消融烘入全档；32GB 档 Q4 起步 | [详情](models/23-muse-glimmer-1.5-30b-uncensored.md) |
+| 24（追加） | GLM-5.4-Uncensored（OpenUncensored） | 多模态（MoE） | 754B | 283（实查 2026-12-25，刚发布） | 78 | other（GLM-5.4 License） | 无 GGUF，MXFP8 全仓约 780GB（与原版同格式） | 旗舰去审查，只改 29 个张量、其余与原版逐字节一致；本地玩不了（4× B300），走作者 API | [详情](models/24-glm-5.4-uncensored.md) |
 
 ## 按硬件选型指南
 
@@ -82,6 +85,7 @@
 
 ### 玩不了档
 
+- 追加第 24 名 **GLM-5.4-Uncensored**：754B、MXFP8 约 780GB，作者用 4× B300 + vLLM 服务，家用机器完全没戏；真要用走 OpenUncensored API（$1.40/$4.40 每百万 token 口径）或租大显存云机。
 - 第 10 名 **DeepSeek-V4.1-Flash**：最低的 IQ1_M（约 1.5 bit 极端量化）就已经是 4 个分片，总参数量未标明但体量摆在那里。普通家用机器要么装不下、要么慢到不可用，别惦记；真想玩 DeepSeek 系，本地小模型另找蒸馏版。
 
 ### 按需求补一句
@@ -135,11 +139,12 @@
 - [21 · Qwen3-Coder-Next Heretic（llmfan46）](models/21-qwen3-coder-next-heretic.md) —— 追加：代码向
 - [22 · gpt-oss-120b Abliterated（mradermacher）](models/22-gpt-oss-120b-abliterated.md) —— 追加：128GB+ 档
 - [23 · Muse-Glimmer-1.5-30B-Uncensored（AtomicChat）](models/23-muse-glimmer-1.5-30b-uncensored.md) —— 追加：Muse 本地无审查版，32GB 档 Q4 起步
+- [24 · GLM-5.4-Uncensored（OpenUncensored）](models/24-glm-5.4-uncensored.md) —— 追加：754B 旗舰去审查，本地玩不了、走 API
 
 ## 备注
 
 - 本库第 2 名 huihui 的 Qwen3.8-27B 与 awesome-skills 里原单条收录的「Qwen3.8-27B-Uncensored」（JonathanColetti 版 GGUF）是**同一基座（Qwen3.8-27B 去审查）的不同量化仓**，不是同一个仓库；awesome-skills 那条单条现已并入本库，不要重复计数。
-- 数据时点：原 TOP10 为 2026-11-14，追加的第 11、12 名为 2026-12-05，第 13 名为 2026-12-09，第 14、15 名为 2026-12-10（第 15 名数据来源 Civitai API，下载量为累计口径），第 16 名为 2026-12-12（下载量帖称与第三方索引实查口径对不上），第 17–22 名为 2026-12-14，第 23 名为 2026-12-21。下载量、Likes、文件数都会变，选型时以 HF 原页当前状态为准。
+- 数据时点：原 TOP10 为 2026-11-14，追加的第 11、12 名为 2026-12-05，第 13 名为 2026-12-09，第 14、15 名为 2026-12-10（第 15 名数据来源 Civitai API，下载量为累计口径），第 16 名为 2026-12-12（下载量帖称与第三方索引实查口径对不上），第 17–22 名为 2026-12-14，第 23 名为 2026-12-21，第 24 名为 2026-12-25。下载量、Likes、文件数都会变，选型时以 HF 原页当前状态为准。
 - 「abliterated / heretic」指用消融等手段移除基座模型的拒答倾向，不等于模型能力变强；同名不同作者的再加工质量参差，认准上表链接里的作者仓。
 
 ## License
