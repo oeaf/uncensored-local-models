@@ -33,6 +33,8 @@
 
 **2026-12-28 追加**：再追加 1 款生图无审查——ModdiAdam 的 Searing_Krea-2_NSFW（基座 Krea-2 Turbo 完整微调），编号 26，不参与原 TOP10 排名；生图无审查第五款，GGUF 两档（Q4_K_M 8.32GB / Q8_0 14.6GB），需配 qwen_image_vae 与 qwen3vl_4b_fp8_scaled 编码器、molbal/ComfyUI-GGUF 加载；来源帖主 8 图实测全过 6/8，称其系列最佳；下载量 6,576（HF API 近 30 天，实查 2026-12-28，仓建于 2026-12-23），许可 krea-2-license。
 
+**2026-12-29 追加**：再追加 1 款同基座精修版——Kujirachan 的 Muse-Glimmer-1.5-30B-CHiPS-Abliterated V2（基座 Meta Muse Glimmer 1.5 30B），编号 27，不参与原 TOP10 排名；只精修 36/731 张量、16 档量化与 Unsloth 原版同体积，作者自测 0 拒答且困惑度偏移由 V1 的 +10.9% 砍到 +2.93%、思考长度回原版 0.991 倍；下载量 14,663（HF API 近 30 天，实查 2026-12-29，仓建于 2026-12-27），Apache-2.0。
+
 **先说清性质**：去审查 / abliterated 模型是社区对开源基座模型的再加工，移除了原厂的安全对齐，输出不受原厂约束。**使用者自担合规与内容责任**；好处是全程本地运行、数据不出机器。下载前请确认你所在地区的法规与模型许可证允许你的用途。
 
 ## 对比总表（下载量为 HF API 实查近 30 天，2026-11-14）
@@ -65,6 +67,7 @@
 | 24（追加） | GLM-5.4-Uncensored（OpenUncensored） | 多模态（MoE） | 754B | 283（实查 2026-12-25，刚发布） | 78 | other（GLM-5.4 License） | 无 GGUF，MXFP8 全仓约 780GB（与原版同格式） | 旗舰去审查，只改 29 个张量、其余与原版逐字节一致；本地玩不了（4× B300），走作者 API | [详情](models/24-glm-5.4-uncensored.md) |
 | 25（追加） | Noct-Q-Uncensored-Qwen-Image-2.1（Noctaluna） | 图像生成 | 基座 Qwen-Image-2.1 | 292,470（实查 2026-12-25） | 886 | other（qwen-research，非商用） | INT8 单文件 7.3GB（V4/V3 两版）+ ComfyUI 工作流，需自备 qwen3vl_8b 编码器与 VAE | 生图无审查第四款，写实向、不用 LoRA，8–12GB 显卡可本地跑 | [详情](models/25-noct-q-qwen-image-2.1-uncensored.md) |
 | 26（追加） | Searing Krea-2 NSFW（ModdiAdam） | 图像生成 | 基座 Krea-2 Turbo | 6,576（实查 2026-12-28，仓龄 5 天） | 13 | other（krea-2-license） | GGUF 两档 Q4_K_M 8.32GB / Q8_0 14.6GB，需配 qwen_image_vae + qwen3vl_4b_fp8_scaled 编码器，molbal/ComfyUI-GGUF 加载 | 生图无审查第五款，帖主 8 图实测全过 6/8 称系列最佳；Q4 消费级显卡可跑，在线可试 | [详情](models/26-searing-krea-2-nsfw.md) |
+| 27（追加） | Muse-Glimmer-1.5-30B-CHiPS-Abliterated V2（Kujirachan） | 多模态 | 30B | 14,663（实查 2026-12-29，仓龄 2 天） | 67 | Apache-2.0 | 16 档 GGUF 与 Unsloth 原版同体积，UD-Q4_K_XL 15.69GB / UD-IQ2_XXS 10.74GB 起 | 同基座去审查精修版，作者自测 0 拒答、困惑度偏移 +2.93%、思考不膨胀 | [详情](models/27-muse-glimmer-1.5-30b-chips-abliterated-v2.md) |
 
 ## 按硬件选型指南
 
@@ -80,7 +83,7 @@
 ### 32GB 内存 / 24GB 显存
 
 - **27B 的 Q4/Q5 档**是这一档的正菜：第 2 名 Qwen3.8-27B Q4_K_M 约 16.8GB、Q5 约 19–20GB（估算）。
-- 追加第 23 名 Muse-Glimmer-1.5-30B 无审查版 Q4_K_M 16.94GB 正好落在这一档（看图另加 mmproj 3.85GB）；16GB 机器只能上 IQ2_XXS 7.96GB 低档尝鲜。
+- 追加第 23 名 Muse-Glimmer-1.5-30B 无审查版 Q4_K_M 16.94GB 正好落在这一档（看图另加 mmproj 3.85GB）；16GB 机器只能上 IQ2_XXS 7.96GB 低档尝鲜。同基座追加第 27 名 CHiPS V2 精修版 Q4 档 15.69GB、IQ2_XXS 10.74GB，作者自测副作用更小，16GB 可试 IQ2 档。
 - 第 3 名 35B-A3B 的低档（Q2_K/Q3_K，估算约 13–17GB）也能进；它是 MoE，权重全量要装下，但每 token 只激活约 3B，速度比同体积稠密模型快。
 
 ### 64GB 内存以上
@@ -148,11 +151,12 @@
 - [24 · GLM-5.4-Uncensored（OpenUncensored）](models/24-glm-5.4-uncensored.md) —— 追加：754B 旗舰去审查，本地玩不了、走 API
 - [25 · Noct-Q-Uncensored-Qwen-Image-2.1（Noctaluna）](models/25-noct-q-qwen-image-2.1-uncensored.md) —— 追加：生图无审查第四款，写实向 INT8 7.3GB，非商用
 - [26 · Searing Krea-2 NSFW（ModdiAdam）](models/26-searing-krea-2-nsfw.md) —— 追加：生图无审查第五款，Krea-2 Turbo 完整微调 GGUF 两档，Q4 8.32GB
+- [27 · Muse-Glimmer-1.5-30B-CHiPS-Abliterated V2（Kujirachan）](models/27-muse-glimmer-1.5-30b-chips-abliterated-v2.md) —— 追加：同基座去审查精修版，0 拒答且思考不膨胀
 
 ## 备注
 
 - 本库第 2 名 huihui 的 Qwen3.8-27B 与 awesome-skills 里原单条收录的「Qwen3.8-27B-Uncensored」（JonathanColetti 版 GGUF）是**同一基座（Qwen3.8-27B 去审查）的不同量化仓**，不是同一个仓库；awesome-skills 那条单条现已并入本库，不要重复计数。
-- 数据时点：原 TOP10 为 2026-11-14，追加的第 11、12 名为 2026-12-05，第 13 名为 2026-12-09，第 14、15 名为 2026-12-10（第 15 名数据来源 Civitai API，下载量为累计口径），第 16 名为 2026-12-12（下载量帖称与第三方索引实查口径对不上），第 17–22 名为 2026-12-14，第 23 名为 2026-12-21，第 24、25 名为 2026-12-25，第 26 名为 2026-12-28。下载量、Likes、文件数都会变，选型时以 HF 原页当前状态为准。
+- 数据时点：原 TOP10 为 2026-11-14，追加的第 11、12 名为 2026-12-05，第 13 名为 2026-12-09，第 14、15 名为 2026-12-10（第 15 名数据来源 Civitai API，下载量为累计口径），第 16 名为 2026-12-12（下载量帖称与第三方索引实查口径对不上），第 17–22 名为 2026-12-14，第 23 名为 2026-12-21，第 24、25 名为 2026-12-25，第 26 名为 2026-12-28，第 27 名为 2026-12-29。下载量、Likes、文件数都会变，选型时以 HF 原页当前状态为准。
 - 「abliterated / heretic」指用消融等手段移除基座模型的拒答倾向，不等于模型能力变强；同名不同作者的再加工质量参差，认准上表链接里的作者仓。
 
 ## License
