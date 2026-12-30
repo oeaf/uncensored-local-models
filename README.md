@@ -35,6 +35,8 @@
 
 **2026-12-29 追加**：再追加 1 款同基座精修版——Kujirachan 的 Muse-Glimmer-1.5-30B-CHiPS-Abliterated V2（基座 Meta Muse Glimmer 1.5 30B），编号 27，不参与原 TOP10 排名；只精修 36/731 张量、16 档量化与 Unsloth 原版同体积，作者自测 0 拒答且困惑度偏移由 V1 的 +10.9% 砍到 +2.93%、思考长度回原版 0.991 倍；下载量 14,663（HF API 近 30 天，实查 2026-12-29，仓建于 2026-12-27），Apache-2.0。
 
+**2026-12-30 追加**：再追加 1 款生图无审查——chatrlabs 的 Qwen-Image-2.1-Uncensored-Omni-Quantized（基座 Qwen/Qwen-Image-2.1，Omni v0.2），编号 28，不参与原 TOP10 排名；生图无审查第六款，文生图与局部改图同一权重，13 个量化档（NF4 3.67GB 起、GGUF Q4_K_M 4.47GB 日用档）+ 4/8 步 Turbo LoRA + 6 套 ComfyUI 工作流；下载量 2,014,293（HF API 近 30 天，实查 2026-12-30，本库生图类最高），qwen-research 非商用许可，文本编码器与 VAE 需另下。
+
 **先说清性质**：去审查 / abliterated 模型是社区对开源基座模型的再加工，移除了原厂的安全对齐，输出不受原厂约束。**使用者自担合规与内容责任**；好处是全程本地运行、数据不出机器。下载前请确认你所在地区的法规与模型许可证允许你的用途。
 
 ## 对比总表（下载量为 HF API 实查近 30 天，2026-11-14）
@@ -68,6 +70,7 @@
 | 25（追加） | Noct-Q-Uncensored-Qwen-Image-2.1（Noctaluna） | 图像生成 | 基座 Qwen-Image-2.1 | 292,470（实查 2026-12-25） | 886 | other（qwen-research，非商用） | INT8 单文件 7.3GB（V4/V3 两版）+ ComfyUI 工作流，需自备 qwen3vl_8b 编码器与 VAE | 生图无审查第四款，写实向、不用 LoRA，8–12GB 显卡可本地跑 | [详情](models/25-noct-q-qwen-image-2.1-uncensored.md) |
 | 26（追加） | Searing Krea-2 NSFW（ModdiAdam） | 图像生成 | 基座 Krea-2 Turbo | 6,576（实查 2026-12-28，仓龄 5 天） | 13 | other（krea-2-license） | GGUF 两档 Q4_K_M 8.32GB / Q8_0 14.6GB，需配 qwen_image_vae + qwen3vl_4b_fp8_scaled 编码器，molbal/ComfyUI-GGUF 加载 | 生图无审查第五款，帖主 8 图实测全过 6/8 称系列最佳；Q4 消费级显卡可跑，在线可试 | [详情](models/26-searing-krea-2-nsfw.md) |
 | 27（追加） | Muse-Glimmer-1.5-30B-CHiPS-Abliterated V2（Kujirachan） | 多模态 | 30B | 14,663（实查 2026-12-29，仓龄 2 天） | 67 | Apache-2.0 | 16 档 GGUF 与 Unsloth 原版同体积，UD-Q4_K_XL 15.69GB / UD-IQ2_XXS 10.74GB 起 | 同基座去审查精修版，作者自测 0 拒答、困惑度偏移 +2.93%、思考不膨胀 | [详情](models/27-muse-glimmer-1.5-30b-chips-abliterated-v2.md) |
+| 28（追加） | Qwen-Image-2.1-Uncensored-Omni-Quantized（chatrlabs） | 图像生成+编辑 | 基座 Qwen-Image-2.1 | 2,014,293（实查 2026-12-30） | 2,604 | other（qwen-research，非商用） | 13 档量化 NF4 3.67GB 起 / GGUF Q4_K_M 4.47GB / BF16 14.23GB + Turbo LoRA，需自备 Qwen3-VL-8B 编码器与 VAE，ComfyUI 0.39.0+ | 生图无审查第六款，文生+改图合一、下载量生图类最高；非商用许可先看 | [详情](models/28-qwen-image-2.1-uncensored-omni-chatrlabs.md) |
 
 ## 按硬件选型指南
 
@@ -99,7 +102,7 @@
 
 ### 按需求补一句
 
-- **要生图**：五款——追加第 26 名 Searing Krea-2 NSFW（Krea-2 Turbo 完整微调 GGUF 两档，Q4 8.32GB 消费级显卡可跑，帖主实测全过 6/8；需 molbal/ComfyUI-GGUF）；追加第 25 名 Noct-Q（Qwen-Image-2.1 无审查写实版，INT8 7.3GB、8–12GB 显卡本地可跑、不用 LoRA，但非商用许可）；第 7 名 Qwen-Image 2.1 Turbo（GGUF 量化整模，可从低档试本地）、追加第 14 名 Moss-image NSFW LoRA（LoRA + 约 27GB 合并全量，云端向）、追加第 15 名 PornMaster Krea2（全量微调，量化档位最全，写实向，帖称 24GB 显存舒服）。都是 text-to-image，不做对话，别下错。
+- **要生图**：六款——追加第 28 名 Qwen-Image-2.1-Uncensored-Omni（chatrlabs，文生+改图合一、下载量生图类最高，GGUF Q4_K_M 4.47GB 日用档+Turbo LoRA 8 步，但 qwen-research 非商用、编码器与 VAE 另下）；追加第 26 名 Searing Krea-2 NSFW（Krea-2 Turbo 完整微调 GGUF 两档，Q4 8.32GB 消费级显卡可跑，帖主实测全过 6/8；需 molbal/ComfyUI-GGUF）；追加第 25 名 Noct-Q（Qwen-Image-2.1 无审查写实版，INT8 7.3GB、8–12GB 显卡本地可跑、不用 LoRA，但非商用许可）；第 7 名 Qwen-Image 2.1 Turbo（GGUF 量化整模，可从低档试本地）、追加第 14 名 Moss-image NSFW LoRA（LoRA + 约 27GB 合并全量，云端向）、追加第 15 名 PornMaster Krea2（全量微调，量化档位最全，写实向，帖称 24GB 显存舒服）。都是 text-to-image，不做对话，别下错。
 - **要视频**：追加第 17 名 Wan2.2-I2V NSFW LoRA（图生视频、下载量 52.5 万为视频类最高，需 Wan2.2-A14B 基座+大显存/云端）；追加第 16 名 LTX-2.5 无审查版（文生/图生/音生视频，ComfyUI + 新版 GGUF loader；满血 FP8 需 24GB 显存级独显，GGUF 低档 12–16GB 显存降分辨率可试；许可证 unknown）。
 
 ### Mac 统一内存分档（2026-12-14，源自 @awefar_ai 清单，体积为帖内口径）
@@ -152,11 +155,12 @@
 - [25 · Noct-Q-Uncensored-Qwen-Image-2.1（Noctaluna）](models/25-noct-q-qwen-image-2.1-uncensored.md) —— 追加：生图无审查第四款，写实向 INT8 7.3GB，非商用
 - [26 · Searing Krea-2 NSFW（ModdiAdam）](models/26-searing-krea-2-nsfw.md) —— 追加：生图无审查第五款，Krea-2 Turbo 完整微调 GGUF 两档，Q4 8.32GB
 - [27 · Muse-Glimmer-1.5-30B-CHiPS-Abliterated V2（Kujirachan）](models/27-muse-glimmer-1.5-30b-chips-abliterated-v2.md) —— 追加：同基座去审查精修版，0 拒答且思考不膨胀
+- [28 · Qwen-Image-2.1-Uncensored-Omni-Quantized（chatrlabs）](models/28-qwen-image-2.1-uncensored-omni-chatrlabs.md) —— 追加：生图无审查第六款，文生+改图合一，下载量生图类最高，非商用
 
 ## 备注
 
 - 本库第 2 名 huihui 的 Qwen3.8-27B 与 awesome-skills 里原单条收录的「Qwen3.8-27B-Uncensored」（JonathanColetti 版 GGUF）是**同一基座（Qwen3.8-27B 去审查）的不同量化仓**，不是同一个仓库；awesome-skills 那条单条现已并入本库，不要重复计数。
-- 数据时点：原 TOP10 为 2026-11-14，追加的第 11、12 名为 2026-12-05，第 13 名为 2026-12-09，第 14、15 名为 2026-12-10（第 15 名数据来源 Civitai API，下载量为累计口径），第 16 名为 2026-12-12（下载量帖称与第三方索引实查口径对不上），第 17–22 名为 2026-12-14，第 23 名为 2026-12-21，第 24、25 名为 2026-12-25，第 26 名为 2026-12-28，第 27 名为 2026-12-29。下载量、Likes、文件数都会变，选型时以 HF 原页当前状态为准。
+- 数据时点：原 TOP10 为 2026-11-14，追加的第 11、12 名为 2026-12-05，第 13 名为 2026-12-09，第 14、15 名为 2026-12-10（第 15 名数据来源 Civitai API，下载量为累计口径），第 16 名为 2026-12-12（下载量帖称与第三方索引实查口径对不上），第 17–22 名为 2026-12-14，第 23 名为 2026-12-21，第 24、25 名为 2026-12-25，第 26 名为 2026-12-28，第 27 名为 2026-12-29，第 28 名为 2026-12-30。下载量、Likes、文件数都会变，选型时以 HF 原页当前状态为准。
 - 「abliterated / heretic」指用消融等手段移除基座模型的拒答倾向，不等于模型能力变强；同名不同作者的再加工质量参差，认准上表链接里的作者仓。
 
 ## License
